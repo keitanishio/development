@@ -28,6 +28,8 @@ const toast = (msg) => {
   clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3500);
 };
 const save = () => store.set("meals", meals);
+// randomUUID は HTTPS/localhost 限定のため、LAN 上の HTTP でも動く ID 生成にする
+const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 const targets = () => computeTargets(profile);
 const dayMeals = (d = ymd(day)) => meals[d] ?? [];
 const round = (n) => Math.round(n);
@@ -142,7 +144,7 @@ dlg.addEventListener("close", () => {
   const n = (x) => Number(x) || 0;
   const now = new Date();
   const meal = {
-    id: editing.id ?? crypto.randomUUID(), name: v.name.trim() || "食事", type: v.type,
+    id: editing.id ?? newId(), name: v.name.trim() || "食事", type: v.type,
     time: editing.time ?? `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`,
     calories: n(v.calories), protein: n(v.protein), fat: n(v.fat), carbs: n(v.carbs),
     fiber: n(v.fiber), sugar: n(v.sugar), sodium: n(v.sodium), thumb: editing.thumb, items: editing.items,

@@ -15,7 +15,7 @@ cp .env.example .env   # ANTHROPIC_API_KEY を設定
 npm start              # http://localhost:3000
 npm test
 ```
-`ANTHROPIC_API_KEY` 未設定時は固定サンプルを返すデモモードで動作します。スマホで撮影する場合は HTTPS 経由で公開してください(`capture` によるカメラ起動のため)。
+`ANTHROPIC_API_KEY` 未設定時は固定サンプルを返すデモモードで動作します。同一 Wi-Fi 内のスマホ・タブレットからは `http://<PCのIP>:3000` で利用できます(公開不要)。
 
 ## 構成
 | ファイル | 役割 |
